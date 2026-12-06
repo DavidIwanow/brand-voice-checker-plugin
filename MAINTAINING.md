@@ -31,7 +31,7 @@ the tools live on the remote MCP server at `https://brandvoice.thelostagency.com
 | --- | --- |
 | `.claude-plugin/plugin.json` | Plugin manifest (name, version, links, icon) |
 | `.claude-plugin/marketplace.json` | Makes this repo its own marketplace, `thelostagency` |
-| `.claude-plugin/icon.png` | 512x512 listing icon |
+| The listing icon | A 512x512 PNG in `.claude-plugin/`, named by `plugin.json`'s `icon` field. Do not name the image file in this or any other text file: the directory reads a text file that names an image as something that could run it, and refused 1.0.13 for that |
 | `.mcp.json` | Points Claude at the remote MCP server |
 | `skills/brand-voice-checker/SKILL.md` | When and how Claude uses the tools, and what they cost |
 | `README.md` | Public listing page: install line, tools and costs, privacy |
