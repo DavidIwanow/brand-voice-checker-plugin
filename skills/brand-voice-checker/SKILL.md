@@ -16,7 +16,8 @@ credits.
 - Free with a daily limit per account: `check_url_status`, `get_page_content`,
   `add_to_next_audit`, `detect_site`, `get_guide`, `get_inbox`, `compare_audits`, `add_never_say`,
   `plan_site_audit`, `plan_full_checks`, `scan_page`, `track_page`.
-- 1 credit each: `check_compliance`, `check_brand_voice`, `check_and_track`.
+- 1 credit each: `check_compliance`, `check_brand_voice`, `check_and_track`, `check_evidence`
+  (nothing is charged when the brand holds no evidence that mentions the copy).
 - 1 credit per 25 pages: `start_site_audit` (pages not read are refunded).
 - 1 credit per page: `start_full_checks`.
 - 1 credit per 2,000 characters: `rewrite_copy` (characters sent) and `draft_copy`
@@ -49,6 +50,19 @@ credits are managed in their Brand Voice account on the website.
   the strictest.
 - Never describe a quick scan with no keyword flags as compliant or cleared. Only
   `check_compliance` reads the judgement rules, the user's markets and their approved claims.
+
+## Checking claims against the brand's own evidence
+
+- When copy makes factual claims (figures, results, "proven", "clinically tested", green or
+  health claims), or `check_compliance` flags a claim that needs substantiation, offer
+  `check_evidence` (1 credit). It reads the brand's content library documents saved for
+  compliance and its approved claims, and answers per claim: supported, partly supported,
+  contradicted or not found, quoting the evidence it used.
+- If the brand has no evidence that mentions the copy, nothing is charged and the result says
+  so: suggest adding the evidence documents to the content library on the website.
+- It is information only. It does not change a compliance verdict and is not a clearance: a
+  supported claim still needs the evidence kept on file, and a contradicted or not-found claim
+  should be reworded, qualified or removed.
 
 ## Site audits
 
