@@ -5,11 +5,6 @@ rules without leaving Claude, run site content audits, and rewrite or draft copy
 voice. This plugin connects Claude to your [Brand Voice](https://brandvoice.thelostagency.com)
 account and adds a skill that tells Claude when to use the checks and what they cost.
 
-## Getting it
-
-Add Brand Voice Checker from the Claude plugin directory. The first time Claude uses a Brand
-Voice tool, it asks you to sign in to your Brand Voice account.
-
 ## What it includes
 
 - **Connector:** the remote MCP server at `https://brandvoice.thelostagency.com/mcp`. You sign
