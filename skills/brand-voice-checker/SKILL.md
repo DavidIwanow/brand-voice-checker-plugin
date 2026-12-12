@@ -35,7 +35,7 @@ credits are managed in their Brand Voice account on the website.
 1. Ask which brand (website domain) the copy is for if it is not clear.
 2. Call `get_brand` (free) for that domain to see whether it has a voice guide, its markets and
    audience, and what is in its register. With no guide, `check_brand_voice` and `draft_copy`
-   cannot run yet: send the user to create the guide (the link is in the result).
+   cannot run yet: send the user to create the guide (the result says where).
 3. Call `list_register` for that domain and follow it: use approved claims as worded, never
    use never-say phrases, include required wording, and respect topic rules.
 4. When you will write the copy yourself, call `get_guide` (free) and follow the guide's tone,
@@ -69,14 +69,14 @@ credits are managed in their Brand Voice account on the website.
 A site content audit is a scan of many pages of a website. Reading an audit is free; starting
 one costs credits.
 
-- "What did my audit of example.com find?", "which pages need work?": call `get_audit_report`
+- "What did my site audit find?", "which pages need work?": call `get_audit_report`
   with the domain (its latest finished audit) or an `audit_id` from `list_audits`.
 - Lead with the pages with the most to review and the rules hit most; mention missing required
-  wording and claims that are not approved yet. Give the link to the full report.
+  wording and claims that are not approved yet. Point the user to the full report the result names.
 - Audit hits are keyword matches from the free layer, not a compliance verdict. For one page
   that matters, offer `check_compliance` (1 credit) on its copy.
-- To start an audit: call `plan_site_audit` (free) with the domain (or a folder, e.g.
-  example.com/blog/) and the number of pages. Tell the user the price, the balance, how many
+- To start an audit: call `plan_site_audit` (free) with the domain (or one folder of the
+  site, such as its blog) and the number of pages. Tell the user the price, the balance, how many
   days it takes, and anything that stops it. Only after they agree, call `start_site_audit`
   with the same arguments and `max_credits` set to that price. If it answers that the price is
   above the limit, show the new price and ask again. The audit runs on the server; check it
@@ -107,7 +107,7 @@ resets and do not retry.
   `add_to_next_audit` for it; it changes the next audit's page list and nothing else.
 - "What CMS does this site use?": call `detect_site` with the domain.
 - "What needs my attention?": call `get_inbox`. Decisions (approve, publish, return) are made on
-  the website; give the links.
+  the website; pass on where the result says to go.
 - "Never let us say X": call `add_never_say` with the phrases and the brand's domain (omit the
   domain only when the user means every brand). Confirm the exact phrases first: every later
   compliance check flags them. It needs a paid Brand Voice account. It cannot approve a claim or
@@ -117,25 +117,25 @@ resets and do not retry.
 
 ## Scanning and tracking pages
 
-- "Is this page risky?", "scan example.com/offers": call `scan_page` (free) with the full address.
+- "Is this page risky?", "scan our offers page": call `scan_page` (free) with the full address.
   It scans the page's copy with its small print, from the newest audit that read it or live. Like
   `quick_scan`, no keyword flags is not a clearance; offer `check_compliance` on the copy for that.
 - "Track this page for approval": call `track_page` (free) with the address of a page an audit
   read. It saves the audit's read (and its full-check result, if any) as tracked content. If no
   audit read it, offer `add_to_next_audit`, or `check_and_track` on the copy.
 
-## Share links
+## Shared reports
 
 `check_compliance`, `check_brand_voice` and `check_and_track` take `save_report`. Set it to true
-only when the user asks for a link to share or keep; the result is then saved as a report page and
-the answer includes its link. It costs nothing extra.
+only when the user asks for a report to share or keep; the result is then saved as a report page and
+the answer names that page. It costs nothing extra.
 
 ## Check and track
 
 When the user wants a check kept on record (to compare versions, get it approved or re-check it
 later), use `check_and_track` (1 credit) instead of `check_compliance` / `check_brand_voice`.
 Pass `ref` (BVD-…) to add a version to an item they already track, and a `title` for a new one.
-Give the tracked content link from the result. Approving and publishing happen on the website.
+Tell the user where the result says the tracked content is. Approving and publishing happen on the website.
 
 ## The Chrome extension
 
@@ -143,7 +143,7 @@ The Brand Voice Checker Chrome extension works on the page the user is viewing; 
 through these tools. If the user asks how to check a live web page in their browser, it offers a
 free "Scan this page now" (keyword rules, reading ease, stock AI phrasing), a paid whole-page
 compliance check (1 credit), how that page did in their site audits, and "Include in next
-audit". It is installed and connected from the website.
+audit". It is set up from the Brand Voice website.
 
 ## Reading results
 
@@ -160,7 +160,7 @@ audit". It is installed and connected from the website.
 ## When something is missing
 
 - "No brand voice profile found for this domain": the user needs to create the brand's voice
-  guide at https://brandvoice.thelostagency.com first.
+  guide on the Brand Voice website first.
 - "Your seat is limited to specific clients": ask for one of the user's client domains.
 - "Verify your email address first" or "These tools need a Brand Voice account": the free page,
-  site, guide and inbox tools need a verified account; pass on the link in the result.
+  site, guide and inbox tools need a verified account; pass on what the result says to do.
